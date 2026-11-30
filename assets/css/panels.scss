@@ -133,6 +133,74 @@
     .fold-bar-arrow { animation: none; }
 }
 
+// Floats a yellow, slightly tilted card in the hero's top right corner that
+// links to the new vibe coding course.
+.hero-promo
+{
+    position: absolute;
+    top: 2rem;
+    right: 2rem;
+    display: flex;
+    max-width: 19rem;
+    overflow: hidden;
+    background: #FFD23F;
+    color: #1B1530;
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.25;
+    border-radius: 0.6rem;
+    box-shadow: 0 0.6rem 1.5rem rgba(0, 0, 0, 0.35);
+    transform: rotate(2deg);
+    transition: transform 0.2s ease;
+}
+
+.hero-promo:hover,
+.hero-promo:focus
+{
+    color: #1B1530;
+    text-decoration: none;
+    transform: rotate(1deg);
+}
+
+.hero-promo-body
+{
+    padding: 0.9rem 1.1rem 1rem;
+}
+
+// Fills the card's right edge with a dark strip; the word reads from bottom to top.
+.hero-promo-tag
+{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 0.45rem;
+    background: #1B1530;
+    color: #FFD23F;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+}
+
+.hero-promo-name
+{
+    display: block;
+    margin-top: 0.35rem;
+    font-size: 0.9rem;
+    font-weight: 400;
+}
+
+@media (max-width: 575.98px)
+{
+    .hero-promo { top: 1rem; right: 1rem; max-width: 14rem; font-size: 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce)
+{
+    .hero-promo { transition: none; }
+}
+
 // Keeps anchored sections clear of the sticky main navbar.
 #programmas
 {

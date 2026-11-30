@@ -256,6 +256,13 @@ div.gallery.small img
     font-weight: 600;
 }
 
+// Highlights the tag on a program that is new this year.
+.badge-modern.badge-new
+{
+    background: #FFD23F;
+    color: #1B1530;
+}
+
 .bg-light
 {
     background-color:transparent!important;

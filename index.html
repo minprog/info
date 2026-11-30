@@ -14,6 +14,13 @@ redirect_from:
 
 <div class="panel-bg panel-100vh position-relative" style="background-image: url('{{ site.baseurl }}/assets/home/college_pidac.jpeg'); background-size: cover; background-repeat: no-repeat;">
     <h1 class="display-2 text-light">Hello, world!</h1>
+    <a href="{{ site.baseurl }}/programs/vibe/" class="hero-promo">
+        <span class="hero-promo-body">
+            Probeer onze nieuwe cursus
+            <span class="hero-promo-name">Programmeren, vibe coding en designproject &rarr;</span>
+        </span>
+        <span class="hero-promo-tag">Nieuw</span>
+    </a>
     <a href="#programmas" class="fold-bar">
         Programma's / Programs
         <span class="fold-bar-arrow" aria-hidden="true">&darr;</span>
@@ -58,7 +65,7 @@ redirect_from:
       <div class="card card-modern mb-3 h-100 position-relative">
           <div class="card-tags">
           {% for tag in course.tags %}
-            <div class="badge badge-modern">
+            <div class="badge badge-modern{% if tag == 'Nieuw' %} badge-new{% endif %}">
             {{ tag }}
             </div>
           {% endfor %}

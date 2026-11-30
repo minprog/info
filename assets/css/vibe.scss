@@ -1,0 +1,1174 @@
+---
+---
+
+// Styles the course page for "Programmeren, vibe coding en designproject".
+//
+// The base rules describe the page without vibe: the lab's navy, Ostrich Sans,
+// photos and plain drawings of the course. Each vx-* class on .vibe adds one
+// vibe element on top. The slider script turns the classes on one at a time,
+// in the order listed in programs/vibe/index.html.
+
+// Vibe colors.
+$ink: #1B1530;
+$cream: #FFF8EE;
+$pink: #FF4F8B;
+$orange: #FF9F1C;
+$yellow: #FFD23F;
+$violet: #6C4CF5;
+$mint: #3DDC97;
+$sky: #5BC0EB;
+$hard-shadow: 5px 5px 0 $ink;
+
+// No-vibe colors, taken from the rest of the site.
+$navy: #0E1F2B;
+$text: #1D2A33;
+$grey: #F6F7FB;
+$mid: #5B7A99;
+$light: #B8C7D6;
+$lab-yellow: #FFF269;
+
+$ostrich: "Ostrich Sans", "Arial Narrow", sans-serif;
+$system: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$bricolage: "Bricolage Grotesque", system-ui, sans-serif;
+$mono: "IBM Plex Mono", ui-monospace, monospace;
+
+// ---------------------------------------------------------------------------
+// Base: no vibe
+// ---------------------------------------------------------------------------
+
+.vibe
+{
+    background: #fff;
+    color: $text;
+    font-family: $system;
+    font-size: 1.1rem;
+    line-height: 1.6;
+
+    a { color: $navy; font-weight: 600; }
+    a:hover { color: $mid; }
+}
+
+// Slider
+
+// Leaves room below the footer so the floating slider does not cover it.
+// This file only loads on the course page, so the rule does not affect other pages.
+body
+{
+    padding-bottom: 4.5rem;
+}
+
+// Floats the slider near the bottom of the window, centered.
+.vb-dial
+{
+    position: fixed;
+    bottom: 1.25rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1030;
+    max-width: calc(100% - 2rem);
+    padding: 0.55rem 1.25rem;
+    background: rgba(255, 255, 255, 0.92);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 999px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+    font-family: system-ui, sans-serif;
+    font-size: 0.95rem;
+    color: $text;
+}
+
+.vb-dial-row
+{
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+
+    input
+    {
+        width: 16rem;
+        min-width: 0;
+        flex: 1 1 auto;
+        accent-color: $navy;
+    }
+}
+
+.vb-dial-end
+{
+    margin: 0;
+    white-space: nowrap;
+}
+
+// Shared
+
+.vb-wrap
+{
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+.vb-section
+{
+    padding: 5rem 0;
+}
+
+// Draws a wavy line at the top of the section, across the content width, to
+// separate it from the white section above. The stats step gives the hours
+// section its own background, so the line is only drawn before that step.
+.vibe:not(.vx-stats) .vb-squiggle
+{
+    position: relative;
+
+    &::before
+    {
+        content: "";
+        position: absolute;
+        top: -6px;
+        left: 50%;
+        width: calc(min(1100px, 100%) - 3rem);
+        height: 12px;
+        transform: translateX(-50%);
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12'%3E%3Cpath d='M0 6 Q6 1 12 6 T24 6' fill='none' stroke='%23B8C7D6' stroke-width='2'/%3E%3C/svg%3E") left center / 24px 12px repeat-x;
+    }
+}
+
+.vb-two
+{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+}
+
+// Section headings use heavy Bricolage on both sides; only the hero title
+// keeps Ostrich Sans until the vx-headings step.
+.vb-h2,
+.vb-h3
+{
+    font-family: $bricolage;
+    font-weight: 800;
+    color: $navy;
+}
+
+.vb-title
+{
+    font-family: $ostrich;
+    font-weight: 900;
+    letter-spacing: 0.01em;
+}
+
+.vb-h2 { font-size: 2.6rem; line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 1.5rem; }
+.vb-h3 { font-size: 1.4rem; line-height: 1.2; margin: 1.5rem 0 0.75rem; }
+
+.vb-text
+{
+    max-width: 42rem;
+}
+
+.vb-small
+{
+    font-size: 1rem;
+    opacity: 0.8;
+}
+
+.vb-photo
+{
+    margin: 0;
+
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+    figcaption
+    {
+        margin-top: 0.5rem;
+        font-size: 0.9rem;
+        opacity: 0.75;
+    }
+}
+
+// Hero
+
+.vb-hero
+{
+    position: relative;
+    overflow: hidden;
+    padding: 6.5rem 0;
+    // Runs diagonally from a dark blue-green at the bottom right to a soft blue
+    // at the top left.
+    background: linear-gradient(to top left, #0F384B, #2F4A66);
+    color: #fff;
+}
+
+.vb-hero-grid
+{
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 3rem;
+    align-items: center;
+}
+
+.vb-hero-photo img
+{
+    aspect-ratio: 4 / 3;
+}
+
+.vb-editor
+{
+    display: none;
+}
+
+// Hidden without vibe; the vx-sticker step adds it.
+.vb-sticker
+{
+    display: none;
+    margin-bottom: 0.75rem;
+    font-family: $ostrich;
+    font-weight: 900;
+    font-size: 1.6rem;
+    letter-spacing: 0.04em;
+    color: $lab-yellow;
+}
+
+.vb-title
+{
+    color: #fff;
+    font-size: 6.2rem;
+    line-height: 0.9;
+    margin-bottom: 2rem;
+}
+
+// Without Bricolage headings, the title fills with the hero photo: the letters
+// act as a mask over it, and the separate photo is hidden.
+.vibe:not(.vx-headings)
+{
+    .vb-hero-grid { grid-template-columns: 1fr; }
+
+    // Hides the photo column, so it does not add an empty row below the text.
+    .vb-hero .vb-swap { display: none; }
+
+    .vb-title
+    {
+        font-size: 9.5rem;
+        line-height: 0.85;
+        // The tight line height lets the letters reach outside the box, where
+        // the photo does not paint. Padding grows the box. The top margin is
+        // set so the space above the letters equals the hero's bottom padding.
+        padding: 0.12em 0 0.06em;
+        margin-top: -0.055em;
+        margin-bottom: calc(2rem - 0.06em);
+        color: transparent;
+        background: var(--hero-photo) center 35% / cover no-repeat;
+        -webkit-background-clip: text;
+        background-clip: text;
+    }
+}
+
+.vb-lead
+{
+    font-size: 1.3rem;
+    max-width: 36rem;
+    margin-bottom: 1.5rem;
+    opacity: 0.9;
+}
+
+// Lists that read as one line of text, with a dot after each item.
+.vb-chips,
+.vb-ideas
+{
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+
+    li:not(:last-child)::after
+    {
+        content: "\00B7";
+        padding: 0 0.6rem;
+    }
+}
+
+// Hidden without vibe; the vx-pills step adds the facts as pills.
+.vb-chips
+{
+    display: none;
+    margin: 0 0 2.5rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    opacity: 0.75;
+}
+
+.vb-actions
+{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.vibe .vb-btn
+{
+    display: inline-block;
+    padding: 0.8rem 1.4rem;
+    background: #fff;
+    color: $navy;
+    font-weight: 600;
+    border-radius: 0.25rem;
+    text-decoration: none;
+    transition: transform 0.1s, box-shadow 0.1s;
+
+    &:hover { background: $lab-yellow; color: $navy; }
+}
+
+// The secondary hero button is an underlined link on the navy.
+.vibe .vb-hero .vb-btn:not(.vb-btn-primary)
+{
+    padding-left: 0;
+    padding-right: 0;
+    background: none;
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+
+    &:hover { color: $lab-yellow; }
+}
+
+// Why: a two-column list.
+
+.vb-cards
+{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem 3rem;
+    max-width: 56rem;
+    margin-top: 2rem;
+}
+
+.vb-card
+{
+    position: relative;
+    padding-left: 1.4rem;
+    font-size: 1.25rem;
+    line-height: 1.4;
+    transition: transform 0.15s;
+
+    // Draws a hanging bullet in front of each reason.
+    &::before
+    {
+        content: "\2022";
+        position: absolute;
+        left: 0;
+        color: $mid;
+    }
+}
+
+.vb-num
+{
+    display: none;
+}
+
+// Content and what you can make.
+
+.vb-dark
+{
+    background: #58A6DD;
+    color: #fff;
+
+    .vb-h2, .vb-h3 { color: #fff; }
+    a { color: #fff; }
+}
+
+.vb-ideas
+{
+    margin: 0 0 1rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+// Hides the heading, idea list and help line until the tags step; the photos show instead.
+.vibe:not(.vx-tags)
+{
+    .vb-ideas-head,
+    .vb-ideas,
+    .vb-ideas-help { display: none; }
+
+    .vb-made { margin-top: 0; }
+}
+
+.vb-made
+{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 2rem;
+
+    img { aspect-ratio: 4 / 5; }
+}
+
+// Stretches the photo column to the height of the text beside it, and puts the
+// first photo at the top and the second at the bottom of that column.
+.vb-dark .vb-two > div:last-child
+{
+    display: flex;
+    flex-direction: column;
+
+    .vb-made { flex: 1; align-items: start; }
+    .vb-photo + .vb-photo { align-self: end; }
+}
+
+// The 16 weeks. Rows share a grid: a label column and one column per week.
+
+.vb-steps
+{
+    display: none;
+}
+
+.vb-timeline
+{
+    display: grid;
+    row-gap: 0.6rem;
+    margin-top: 2.5rem;
+    font-size: 0.9rem;
+}
+
+.vb-tl-weeks,
+.vb-tl-row
+{
+    display: grid;
+    grid-template-columns: 15rem repeat(16, 1fr);
+    column-gap: 3px;
+    align-items: center;
+
+    b { font-weight: 600; padding-right: 1rem; }
+}
+
+.vb-tl-weeks
+{
+    color: $mid;
+    font-variant-numeric: tabular-nums;
+
+    span { text-align: center; }
+    b { font-weight: 400; }
+}
+
+.vb-tl-bar
+{
+    height: 2.4rem;
+    display: flex;
+    gap: 3px;
+}
+
+.vb-tl-basis
+{
+    grid-column: 2 / 10;
+    background: linear-gradient(90deg, $navy 70%, rgba($navy, 0));
+}
+
+.vb-tl-small
+{
+    grid-column: 2 / 10;
+    background: $mid;
+}
+
+.vb-tl-final
+{
+    grid-column: 10 / 18;
+
+    em
+    {
+        flex: 3;
+        display: flex;
+        align-items: center;
+        padding-left: 0.5rem;
+        background: $navy;
+        color: #fff;
+        font-style: normal;
+        font-size: 0.8rem;
+    }
+
+    em:last-child { flex: 1; padding: 0; justify-content: center; }
+}
+
+.vb-tl-ai b { color: $mid; font-weight: 400; }
+
+.vb-tl-wedge
+{
+    grid-column: 2 / 18;
+    height: 2.4rem;
+    background: $light;
+    clip-path: polygon(0 100%, 100% 0, 100% 100%);
+}
+
+// The 21 hours of a week, one block per hour.
+
+.vb-stats
+{
+    display: none;
+}
+
+.vb-hours { margin-bottom: 2.5rem; }
+
+.vb-hours-bar
+{
+    display: grid;
+    grid-template-columns: repeat(21, 1fr);
+    gap: 3px;
+    max-width: 56rem;
+
+    i { height: 3rem; }
+}
+
+.vb-h-col { background: $navy; }
+.vb-h-self { background: $mid; }
+.vb-h-read { background: $light; }
+
+.vb-hours-key
+{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    max-width: 56rem;
+    margin: 1.25rem 0 1rem;
+
+    dt
+    {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-weight: 600;
+
+        i { width: 0.9rem; height: 0.9rem; }
+    }
+
+    dd { margin: 0.2rem 0 0; font-size: 0.95rem; }
+}
+
+.vb-note
+{
+    max-width: 42rem;
+    font-weight: 600;
+}
+
+// Assessment: three parts that all have to be passed.
+
+.vb-list
+{
+    padding-left: 1.2rem;
+    margin-bottom: 1.25rem;
+
+    li { margin-bottom: 0.5rem; }
+}
+
+// Hides the assessment list until the vx-list step. The sign-up list stays.
+.vb-swap > .vb-list
+{
+    display: none;
+}
+
+.vb-and
+{
+    margin: 0.5rem 0 2rem;
+
+    div
+    {
+        font-size: 0.95rem;
+        line-height: 1.45;
+    }
+
+    div + div { margin-top: 1.25rem; }
+
+    strong
+    {
+        display: block;
+        font-family: $bricolage;
+        font-weight: 800;
+        font-size: 1.4rem;
+        line-height: 1.2;
+        margin-bottom: 0.25rem;
+        color: $navy;
+    }
+
+}
+
+// Sign-up
+
+.vb-signup
+{
+    background: var(--teal);
+}
+
+.vibe .vb-signup .vb-btn-primary
+{
+    background: $navy;
+    color: #fff;
+
+    &:hover { background: $mid; color: #fff; }
+}
+
+.vb-alt
+{
+    padding: 1.5rem 1.75rem;
+    background: #fff;
+    border: 1px solid $light;
+    border-radius: 0.25rem;
+
+    .vb-h3:first-child { margin-top: 0; }
+}
+
+.vb-facts
+{
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.3rem 1rem;
+    font-size: 0.95rem;
+    margin: 0;
+
+    dt { font-weight: 400; opacity: 0.6; }
+    dd { margin: 0; }
+}
+
+// Code window contents, shown once vx-editor is on.
+
+.vb-editor
+{
+    background: $ink;
+    border: 3px solid $ink;
+    border-radius: 1rem;
+    overflow: hidden;
+
+    pre
+    {
+        margin: 0;
+        padding: 1.25rem 1.5rem 1.5rem;
+        color: #E9E4FF;
+        font-family: $mono;
+        font-size: 0.9rem;
+        line-height: 1.6;
+        white-space: pre-wrap;
+    }
+}
+
+.vb-editor-bar
+{
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.6rem 0.9rem;
+    background: #2C2450;
+    font-family: $mono;
+    font-size: 0.8rem;
+    color: #B9B0E0;
+
+    i
+    {
+        width: 0.75rem;
+        height: 0.75rem;
+        border-radius: 50%;
+        background: $pink;
+    }
+
+    i:nth-child(2) { background: $yellow; }
+    i:nth-child(3) { background: $mint; }
+
+    span { margin-left: 0.6rem; }
+}
+
+.vb-you { color: $yellow; font-weight: 600; }
+.vb-ai  { color: $mint; font-weight: 600; }
+.vb-kw  { color: $pink; }
+.vb-fn  { color: $sky; }
+.vb-op  { color: $orange; }
+.vb-cm  { color: #8F86B8; font-style: italic; }
+
+.vb-cursor
+{
+    display: inline-block;
+    width: 0.55em;
+    height: 1.1em;
+    margin-left: 2px;
+    vertical-align: text-bottom;
+    background: $yellow;
+}
+
+// ---------------------------------------------------------------------------
+// Vibe elements. The steps array in the page script sets the slider order;
+// the order of these rules only matters where two of them set the same property.
+// ---------------------------------------------------------------------------
+
+// Body text in Bricolage Grotesque.
+.vibe.vx-font
+{
+    font-family: $bricolage;
+    font-size: 1.15rem;
+}
+
+// Cream page background and purple-black text.
+.vibe.vx-cream
+{
+    background: $cream;
+    color: $ink;
+
+    .vb-tl-weeks b, .vb-tl-row b { color: $ink; }
+}
+
+// Violet links that turn pink on hover.
+.vibe.vx-links
+{
+    a:not(.vb-btn) { color: $violet; }
+    a:not(.vb-btn):hover { color: $pink; }
+}
+
+// Hero title in heavy Bricolage instead of the photo-filled Ostrich Sans; purple-black headings.
+.vibe.vx-headings
+{
+    .vb-h2,
+    .vb-h3 { color: $ink; }
+
+    .vb-title
+    {
+        font-family: $bricolage;
+        font-weight: 800;
+        color: #fff;
+        font-size: 4rem;
+        line-height: 0.98;
+        letter-spacing: -0.03em;
+        margin-bottom: 1.5rem;
+    }
+
+    .vb-dark .vb-h2, .vb-dark .vb-h3 { color: #fff; }
+}
+
+// Thick outlined, rounded buttons; the primary one turns yellow.
+.vibe.vx-btn-borders
+{
+    .vb-btn,
+    .vb-hero .vb-btn:not(.vb-btn-primary)
+    {
+        padding: 0.75rem 1.4rem;
+        background: #fff;
+        color: $ink;
+        font-weight: 800;
+        border: 3px solid $ink;
+        border-radius: 0.8rem;
+        text-decoration: none;
+
+        &:hover { background: #fff; color: $ink; }
+    }
+
+    .vb-btn-primary,
+    .vb-signup .vb-btn-primary
+    {
+        background: $yellow;
+        color: $ink;
+
+        &:hover { background: $yellow; color: $ink; }
+    }
+}
+
+// Facts in the hero as pills. Without this step they are not shown.
+.vibe.vx-pills .vb-chips
+{
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+    opacity: 1;
+
+    li
+    {
+        padding: 0.2rem 0.9rem;
+        background: rgba(255, 255, 255, 0.2);
+        border: 2px solid rgba(255, 255, 255, 0.7);
+        border-radius: 999px;
+        font-size: 1rem;
+    }
+
+    li::after { content: none; }
+}
+
+// Reasons as outlined, numbered cards in three columns.
+.vibe.vx-cards
+{
+    .vb-cards
+    {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.25rem;
+        max-width: none;
+        margin-top: 2.5rem;
+    }
+
+    .vb-card::before { content: none; }
+
+    .vb-card
+    {
+        padding: 1.4rem 1.4rem 1.6rem;
+        border: 3px solid $ink;
+        border-radius: 1rem;
+        font-weight: 600;
+        font-size: 1.15rem;
+        line-height: 1.35;
+    }
+
+    .vb-num
+    {
+        display: block;
+        font-family: $mono;
+        font-size: 0.9rem;
+        margin-bottom: 0.5rem;
+        opacity: 0.7;
+    }
+}
+
+// Assessment as a list with pink markers instead of three headed parts.
+.vibe.vx-list
+{
+    .vb-and { display: none; }
+    .vb-swap > .vb-list { display: block; }
+    .vb-list li::marker { color: $pink; }
+}
+
+// Three step cards with colored numbers instead of the 16-week timeline.
+.vibe.vx-steps
+{
+    .vb-timeline { display: none; }
+
+    .vb-steps
+    {
+        list-style: none;
+        counter-reset: vb-step;
+        padding: 0;
+        margin: 2.5rem 0 0;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.25rem;
+
+        li
+        {
+            counter-increment: vb-step;
+            position: relative;
+            padding: 3.5rem 1.4rem 1.4rem;
+            background: #fff;
+            border: 3px solid $ink;
+            border-radius: 1rem;
+        }
+
+        li::before
+        {
+            content: counter(vb-step);
+            position: absolute;
+            top: -1.3rem;
+            left: 1.2rem;
+            width: 2.8rem;
+            height: 2.8rem;
+            line-height: 2.5rem;
+            text-align: center;
+            font-weight: 800;
+            font-size: 1.4rem;
+            background: $pink;
+            color: #fff;
+            border: 3px solid $ink;
+            border-radius: 50%;
+        }
+
+        li:nth-child(2)::before { background: $violet; }
+        li:nth-child(3)::before { background: $mint; color: $ink; }
+
+        strong
+        {
+            display: block;
+            font-size: 1.3rem;
+            font-weight: 800;
+            margin-bottom: 0.4rem;
+        }
+    }
+}
+
+// Three stat boxes instead of the 21-hour bar, on a lilac background.
+.vibe.vx-stats
+{
+    .vb-hours { display: none; }
+    .vb-tint { background: #F1EBFF; }
+
+    .vb-stats
+    {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.25rem;
+        margin-bottom: 2rem;
+    }
+
+    .vb-stat
+    {
+        padding: 1.4rem;
+        background: #fff;
+        border: 3px solid $ink;
+        border-radius: 1rem;
+        font-weight: 600;
+    }
+
+    .vb-big
+    {
+        display: block;
+        font-weight: 800;
+        font-size: 3rem;
+        line-height: 1;
+        margin-bottom: 0.5rem;
+        color: $violet;
+    }
+}
+
+// Attendance note in a yellow outlined box.
+.vibe.vx-note .vb-note
+{
+    padding: 1rem 1.25rem;
+    background: $yellow;
+    border: 3px solid $ink;
+    border-radius: 0.8rem;
+}
+
+// "vibe coding" in a dark box with yellow letters.
+.vibe.vx-highlight .vb-hl
+{
+    background: $ink;
+    color: $yellow;
+    padding: 0 0.2em;
+    border-radius: 0.2em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+
+// Pink-to-violet hero instead of navy.
+.vibe.vx-hero-gradient .vb-hero
+{
+    padding: 5rem 0 6rem;
+    background: linear-gradient(135deg, $pink 0%, $violet 100%);
+}
+
+// Purple-black content section with yellow and mint headings.
+.vibe.vx-dark .vb-dark
+{
+    background: $ink;
+    color: #F3EFFF;
+
+    .vb-h2 { color: $yellow; }
+    .vb-h3 { color: $mint; }
+}
+
+// Pastel fills on the reason cards.
+.vibe.vx-pastels
+{
+    .vb-c1 { background: $yellow; }
+    .vb-c2 { background: #FFC2D6; }
+    .vb-c3 { background: #C9F2DF; }
+    .vb-c4 { background: #D8CFFF; }
+    .vb-c5 { background: #FFD9A8; }
+    .vb-c6 { background: #BFE6F7; }
+}
+
+// Colored idea tags instead of the lab photos.
+.vibe.vx-tags
+{
+    .vb-made { display: none; }
+
+    .vb-ideas
+    {
+        gap: 0.6rem;
+        font-size: 1.15rem;
+
+        li
+        {
+            padding: 0.4rem 1rem;
+            border-radius: 999px;
+            color: $ink;
+            background: $mint;
+        }
+
+        li::after { content: none; }
+
+        li:nth-child(2) { background: $yellow; }
+        li:nth-child(3) { background: $pink; color: #fff; }
+        li:nth-child(4) { background: $sky; }
+        li:nth-child(5) { background: $orange; }
+        li:nth-child(6) { background: transparent; color: #fff; border: 2px dashed #fff; }
+    }
+}
+
+// Warm gradient sign-up section with an outlined box.
+.vibe.vx-signup
+{
+    .vb-signup { background: linear-gradient(135deg, #FFE27A 0%, #FFB3CB 100%); }
+
+    .vb-alt
+    {
+        border: 3px solid $ink;
+        border-radius: 1rem;
+    }
+
+    .vb-facts dt { font-weight: 600; opacity: 1; }
+}
+
+// Hard shadows under buttons; they lift on hover.
+.vibe.vx-btn-shadows .vb-btn,
+.vibe.vx-btn-shadows .vb-hero .vb-btn:not(.vb-btn-primary)
+{
+    box-shadow: $hard-shadow;
+
+    &:hover
+    {
+        transform: translate(-2px, -2px);
+        box-shadow: 7px 7px 0 $ink;
+    }
+}
+
+// Hard shadows under cards and boxes.
+.vibe.vx-box-shadows
+{
+    .vb-card,
+    .vb-steps li,
+    .vb-stat,
+    .vb-alt
+    {
+        box-shadow: $hard-shadow;
+    }
+}
+
+// Code window instead of the hero photo.
+.vibe.vx-editor
+{
+    .vb-hero-photo { display: none; }
+    .vb-editor { display: block; box-shadow: 10px 10px 0 rgba($ink, 0.5); }
+}
+
+// "Nieuw vak!" as an outlined sticker. Without this step it is not shown.
+.vibe.vx-sticker .vb-sticker
+{
+    display: inline-block;
+    padding: 0.4rem 1rem;
+    margin-bottom: 1.5rem;
+    background: $yellow;
+    color: $ink;
+    font-family: $bricolage;
+    font-weight: 800;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border: 3px solid $ink;
+    border-radius: 999px;
+    box-shadow: 4px 4px 0 $ink;
+}
+
+// Yellow and mint color blobs in the hero.
+.vibe.vx-blobs .vb-hero::before
+{
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 85% 20%, rgba($yellow, 0.9) 0, transparent 35%),
+        radial-gradient(circle at 10% 90%, rgba($mint, 0.7) 0, transparent 35%);
+}
+
+// Tilted sticker, code window and tags; cards tilt on hover.
+.vibe.vx-tilts
+{
+    .vb-sticker { transform: rotate(-4deg); }
+    .vb-editor { transform: rotate(2deg); }
+    .vb-ideas li:nth-child(2) { transform: rotate(-2deg); }
+    .vb-ideas li:nth-child(4) { transform: rotate(2deg); }
+    .vb-card:hover { transform: rotate(-1.5deg) translateY(-3px); }
+}
+
+// Wiggling sticker and blinking cursor.
+@keyframes vb-wiggle
+{
+    0%, 100% { transform: rotate(-4deg); }
+    50% { transform: rotate(2deg) scale(1.05); }
+}
+
+@keyframes vb-blink
+{
+    50% { opacity: 0; }
+}
+
+.vibe.vx-motion
+{
+    .vb-sticker { animation: vb-wiggle 3s ease-in-out infinite; }
+    .vb-cursor { animation: vb-blink 1s steps(1) infinite; }
+}
+
+// ---------------------------------------------------------------------------
+// Narrow screens
+// ---------------------------------------------------------------------------
+
+@media (max-width: 991.98px)
+{
+    .vb-hero-grid,
+    .vb-two
+    {
+        grid-template-columns: 1fr;
+    }
+
+    .vb-hero-photo img { aspect-ratio: 16 / 10; }
+    .vb-title { font-size: 4.6rem; }
+    .vibe:not(.vx-headings) .vb-title { font-size: 6.5rem; }
+
+    .vibe.vx-headings .vb-title { font-size: 3.2rem; }
+
+    .vibe.vx-cards .vb-cards,
+    .vibe.vx-steps .vb-steps,
+    .vibe.vx-stats .vb-stats
+    {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .vibe.vx-steps .vb-steps { row-gap: 2.5rem; }
+    .vibe.vx-tilts .vb-editor { transform: none; }
+
+    .vb-tl-weeks,
+    .vb-tl-row
+    {
+        grid-template-columns: 9rem repeat(16, 1fr);
+    }
+
+    .vb-tl-weeks span:nth-child(odd) { visibility: hidden; }
+    .vb-tl-final em { font-size: 0; }
+}
+
+@media (max-width: 575.98px)
+{
+    .vb-section { padding: 3.5rem 0; }
+    .vb-hero { padding: 4.5rem 0; }
+
+    .vb-title { font-size: 3.4rem; }
+    .vibe:not(.vx-headings) .vb-title { font-size: 3.5rem; }
+    .vb-h2 { font-size: 2rem; }
+
+    .vibe.vx-headings .vb-title { font-size: 2.5rem; }
+
+    .vb-cards,
+    .vb-hours-key,
+    .vibe.vx-cards .vb-cards,
+    .vibe.vx-steps .vb-steps,
+    .vibe.vx-stats .vb-stats
+    {
+        grid-template-columns: 1fr;
+    }
+
+    .vb-cards { gap: 1rem; }
+    .vb-hours-key { gap: 0.75rem; }
+    .vb-hours-bar i { height: 2.2rem; }
+
+    .vb-tl-weeks,
+    .vb-tl-row
+    {
+        grid-template-columns: 6.5rem repeat(16, 1fr);
+        column-gap: 2px;
+        font-size: 0.75rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce)
+{
+    .vibe .vb-sticker,
+    .vibe .vb-cursor
+    {
+        animation: none !important;
+    }
+}
