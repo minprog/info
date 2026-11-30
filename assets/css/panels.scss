@@ -91,3 +91,51 @@
     flex-direction: column;
     justify-content: center;
 }
+
+// Shows at the bottom of the hero that the page continues below the fold.
+.fold-bar
+{
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 0.9rem 1rem;
+    background: rgba(14, 31, 43, 0.75);
+    color: #fff;
+    font-size: 1.1rem;
+    letter-spacing: 0.02em;
+    text-align: center;
+}
+
+.fold-bar:hover,
+.fold-bar:focus
+{
+    color: #fff;
+    text-decoration: none;
+    background: rgba(14, 31, 43, 0.9);
+}
+
+.fold-bar-arrow
+{
+    display: inline-block;
+    margin-left: 0.5rem;
+    animation: fold-bar-bounce 2s ease-in-out infinite;
+}
+
+@keyframes fold-bar-bounce
+{
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(4px); }
+}
+
+@media (prefers-reduced-motion: reduce)
+{
+    .fold-bar-arrow { animation: none; }
+}
+
+// Keeps anchored sections clear of the sticky main navbar.
+#programmas
+{
+    scroll-margin-top: 56px;
+}
+html { scroll-behavior: smooth; }

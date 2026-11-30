@@ -236,6 +236,17 @@ div.gallery.small img
     font-weight: 600;
 }
 
+// Places the tags across the top edge of a card. When they wrap, the extra
+// rows push the card content down instead of covering it.
+.card-modern .card-tags
+{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.3rem;
+    margin: -0.9rem 1rem 0;
+}
+
 .badge-modern
 {
     background: #4F46E5;

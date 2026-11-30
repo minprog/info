@@ -12,11 +12,15 @@ redirect_from:
   - /online/
 ---
 
-<div class="panel-bg panel-100vh" style="background-image: url('{{ site.baseurl }}/assets/home/college_pidac.jpeg'); background-size: cover; background-repeat: no-repeat;">
+<div class="panel-bg panel-100vh position-relative" style="background-image: url('{{ site.baseurl }}/assets/home/college_pidac.jpeg'); background-size: cover; background-repeat: no-repeat;">
     <h1 class="display-2 text-light">Hello, world!</h1>
+    <a href="#programmas" class="fold-bar">
+        Programma's / Programs
+        <span class="fold-bar-arrow" aria-hidden="true">&darr;</span>
+    </a>
 </div>
 
-<div class="panel-bg panel-padded panel-content-75 text-light" style="background: linear-gradient(160deg, #0E1F2B 0%, #1B2A5A 100%)">
+<div id="programmas" class="panel-bg panel-padded panel-content-75 text-light" style="background: linear-gradient(160deg, #0E1F2B 0%, #1B2A5A 100%)">
     <div class="row">
         <div class="col">
             <p class="display-6 text-right">
@@ -46,13 +50,13 @@ redirect_from:
 </div>
 
 <div class="panel-bg panel-padded panel-content-75 pb-5" style="background-color:#F6F7FB">
-  <div class="row row-cols-1 row-cols-md-2">
+  <div class="row row-cols-1 row-cols-lg-2">
 
   {% assign programs = site.programs | sort: "order" %}
   {% for course in programs %}
   <div class="col mb-4">
       <div class="card card-modern mb-3 h-100 position-relative">
-          <div class="position-absolute top-0 start-100 translate-middle" style="right: 1rem!important; top: -0.5rem; translate(-50%,-50%)!important;">
+          <div class="card-tags">
           {% for tag in course.tags %}
             <div class="badge badge-modern">
             {{ tag }}
