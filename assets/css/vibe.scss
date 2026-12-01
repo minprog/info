@@ -116,6 +116,8 @@ body
 // Draws a wavy line at the top of the section, across the content width, to
 // separate it from the white section above. The stats step gives the hours
 // section its own background, so the line is only drawn before that step.
+$squiggle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12'%3E%3Cpath d='M0 6 Q6 1 12 6 T24 6' fill='none' stroke='%23B8C7D6' stroke-width='2'/%3E%3C/svg%3E") left center / 24px 12px repeat-x;
+
 .vibe:not(.vx-stats) .vb-squiggle
 {
     position: relative;
@@ -129,7 +131,32 @@ body
         width: calc(min(1100px, 100%) - 3rem);
         height: 12px;
         transform: translateX(-50%);
-        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12'%3E%3Cpath d='M0 6 Q6 1 12 6 T24 6' fill='none' stroke='%23B8C7D6' stroke-width='2'/%3E%3C/svg%3E") left center / 24px 12px repeat-x;
+        background: $squiggle;
+    }
+}
+
+// Draws the same wavy line above a column once the two columns stack on
+// narrow screens.
+@media (max-width: 991.98px)
+{
+    // Matches the space around the lines between sections: the section padding
+    // on both sides. The top margin adds to the 3rem grid gap.
+    .vibe:not(.vx-stats) .vb-squiggle-narrow
+    {
+        position: relative;
+        margin-top: 2rem;
+        padding-top: 5rem;
+
+        &::before
+        {
+            content: "";
+            position: absolute;
+            top: -6px;
+            left: 0;
+            right: 0;
+            height: 12px;
+            background: $squiggle;
+        }
     }
 }
 
@@ -212,9 +239,17 @@ body
     aspect-ratio: 4 / 3;
 }
 
-.vb-editor
+// Hidden without vibe; the vx-ai-photo step shows it instead of the hero photo.
+.vb-ai-photo
 {
     display: none;
+
+    img
+    {
+        aspect-ratio: 4 / 3;
+        border: 3px solid $ink;
+        border-radius: 1rem;
+    }
 }
 
 // Hidden without vibe; the vx-sticker step adds it.
@@ -257,9 +292,12 @@ body
         margin-top: -0.055em;
         margin-bottom: calc(2rem - 0.06em);
         color: transparent;
-        background: var(--hero-photo) center 35% / cover no-repeat;
+        background: var(--hero-photo) 100% 23% / 106% auto no-repeat;
         -webkit-background-clip: text;
         background-clip: text;
+        // Brightens and flattens the photo in the letters, and adds a dark glow
+        // around them so they stand out from the hero background.
+        filter: brightness(153%) contrast(30%) saturate(217%) drop-shadow(0 0 17px rgba(0, 0, 0, 0.82));
     }
 }
 
@@ -287,12 +325,12 @@ body
     }
 }
 
-// Hidden without vibe; the vx-pills step adds the facts as pills.
+// Shows the facts as one line of text with dots between them; the vx-pills
+// step turns them into pills.
 .vb-chips
 {
-    display: none;
-    margin: 0 0 2.5rem;
-    font-size: 0.95rem;
+    margin: 0 0 2rem;
+    font-size: 1.1rem;
     font-weight: 600;
     opacity: 0.75;
 }
@@ -302,6 +340,13 @@ body
     display: flex;
     flex-wrap: wrap;
     gap: 1rem;
+}
+
+// Puts more space between the button and the plain studiegids link before the
+// button-borders step turns the link into a second button.
+.vibe:not(.vx-btn-borders) .vb-actions
+{
+    column-gap: 2.25rem;
 }
 
 .vibe .vb-btn
@@ -520,13 +565,20 @@ body
 .vb-h-self { background: $mid; }
 .vb-h-read { background: $light; }
 
+// Uses the same 21 columns as the bar, so each legend item starts under the
+// first block of its kind: 9, 8 and 4 columns wide.
 .vb-hours-key
 {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2rem;
+    grid-template-columns: repeat(21, 1fr);
+    column-gap: 3px;
     max-width: 56rem;
     margin: 1.25rem 0 1rem;
+
+    > div { padding-right: 1rem; }
+    > div:nth-child(1) { grid-column: span 9; }
+    > div:nth-child(2) { grid-column: span 8; }
+    > div:nth-child(3) { grid-column: span 4; padding-right: 0; }
 
     dt
     {
@@ -565,7 +617,7 @@ body
 
 .vb-and
 {
-    margin: 0.5rem 0 2rem;
+    margin: 0.5rem 0 0;
 
     div
     {
@@ -623,69 +675,6 @@ body
 
     dt { font-weight: 400; opacity: 0.6; }
     dd { margin: 0; }
-}
-
-// Code window contents, shown once vx-editor is on.
-
-.vb-editor
-{
-    background: $ink;
-    border: 3px solid $ink;
-    border-radius: 1rem;
-    overflow: hidden;
-
-    pre
-    {
-        margin: 0;
-        padding: 1.25rem 1.5rem 1.5rem;
-        color: #E9E4FF;
-        font-family: $mono;
-        font-size: 0.9rem;
-        line-height: 1.6;
-        white-space: pre-wrap;
-    }
-}
-
-.vb-editor-bar
-{
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    padding: 0.6rem 0.9rem;
-    background: #2C2450;
-    font-family: $mono;
-    font-size: 0.8rem;
-    color: #B9B0E0;
-
-    i
-    {
-        width: 0.75rem;
-        height: 0.75rem;
-        border-radius: 50%;
-        background: $pink;
-    }
-
-    i:nth-child(2) { background: $yellow; }
-    i:nth-child(3) { background: $mint; }
-
-    span { margin-left: 0.6rem; }
-}
-
-.vb-you { color: $yellow; font-weight: 600; }
-.vb-ai  { color: $mint; font-weight: 600; }
-.vb-kw  { color: $pink; }
-.vb-fn  { color: $sky; }
-.vb-op  { color: $orange; }
-.vb-cm  { color: #8F86B8; font-style: italic; }
-
-.vb-cursor
-{
-    display: inline-block;
-    width: 0.55em;
-    height: 1.1em;
-    margin-left: 2px;
-    vertical-align: text-bottom;
-    background: $yellow;
 }
 
 // ---------------------------------------------------------------------------
@@ -1029,11 +1018,12 @@ body
     }
 }
 
-// Code window instead of the hero photo.
-.vibe.vx-editor
+// AI-generated classroom picture instead of the hero photo.
+.vibe.vx-ai-photo
 {
     .vb-hero-photo { display: none; }
-    .vb-editor { display: block; box-shadow: 10px 10px 0 rgba($ink, 0.5); }
+    .vb-ai-photo { display: block; }
+    .vb-ai-photo img { box-shadow: 10px 10px 0 rgba($ink, 0.5); }
 }
 
 // "Nieuw vak!" as an outlined sticker. Without this step it is not shown.
@@ -1065,32 +1055,26 @@ body
         radial-gradient(circle at 10% 90%, rgba($mint, 0.7) 0, transparent 35%);
 }
 
-// Tilted sticker, code window and tags; cards tilt on hover.
+// Tilted sticker, AI picture and tags; cards tilt on hover.
 .vibe.vx-tilts
 {
     .vb-sticker { transform: rotate(-4deg); }
-    .vb-editor { transform: rotate(2deg); }
+    .vb-ai-photo { transform: rotate(2deg); }
     .vb-ideas li:nth-child(2) { transform: rotate(-2deg); }
     .vb-ideas li:nth-child(4) { transform: rotate(2deg); }
     .vb-card:hover { transform: rotate(-1.5deg) translateY(-3px); }
 }
 
-// Wiggling sticker and blinking cursor.
+// Wiggling sticker.
 @keyframes vb-wiggle
 {
     0%, 100% { transform: rotate(-4deg); }
     50% { transform: rotate(2deg) scale(1.05); }
 }
 
-@keyframes vb-blink
-{
-    50% { opacity: 0; }
-}
-
 .vibe.vx-motion
 {
     .vb-sticker { animation: vb-wiggle 3s ease-in-out infinite; }
-    .vb-cursor { animation: vb-blink 1s steps(1) infinite; }
 }
 
 // ---------------------------------------------------------------------------
@@ -1119,7 +1103,7 @@ body
     }
 
     .vibe.vx-steps .vb-steps { row-gap: 2.5rem; }
-    .vibe.vx-tilts .vb-editor { transform: none; }
+    .vibe.vx-tilts .vb-ai-photo { transform: none; }
 
     .vb-tl-weeks,
     .vb-tl-row
@@ -1134,10 +1118,14 @@ body
 @media (max-width: 575.98px)
 {
     .vb-section { padding: 3.5rem 0; }
+    .vibe:not(.vx-stats) .vb-squiggle-narrow { margin-top: 0.5rem; padding-top: 3.5rem; }
     .vb-hero { padding: 4.5rem 0; }
+    .vb-actions { margin-top: 2.25rem; }
 
     .vb-title { font-size: 3.4rem; }
-    .vibe:not(.vx-headings) .vb-title { font-size: 3.5rem; }
+    // Scales the photo-filled title with the content width, so its longest line
+    // fills the space between the page margins.
+    .vibe:not(.vx-headings) .vb-title { font-size: calc((100vw - 3rem) * 0.174); }
     .vb-h2 { font-size: 2rem; }
 
     .vibe.vx-headings .vb-title { font-size: 2.5rem; }
@@ -1153,6 +1141,7 @@ body
 
     .vb-cards { gap: 1rem; }
     .vb-hours-key { gap: 0.75rem; }
+    .vb-hours-key > div:nth-child(n) { grid-column: auto; padding-right: 0; }
     .vb-hours-bar i { height: 2.2rem; }
 
     .vb-tl-weeks,
@@ -1166,8 +1155,7 @@ body
 
 @media (prefers-reduced-motion: reduce)
 {
-    .vibe .vb-sticker,
-    .vibe .vb-cursor
+    .vibe .vb-sticker
     {
         animation: none !important;
     }
